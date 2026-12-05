@@ -13,7 +13,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'DOCK_VERSION', '1.2.0' );
+/*
+ * Dock's version, read from the Version line in style.css. That line is the only
+ * place the number is written, so the CSS cache-busting can never drift from it.
+ */
+define( 'DOCK_VERSION', (string) wp_get_theme( get_template() )->get( 'Version' ) );
 
 /*
  * -----------------------------------------------------------------------------

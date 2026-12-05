@@ -20,7 +20,7 @@ Dock is the Astoria.X parent theme by Big Idea Media. Every Big Idea Media child
 | File | Purpose |
 | --- | --- |
 | `style.css` | Theme header only (name, version, author). No styles. |
-| `functions.php` | Theme supports, menus, enqueue, block editor for every post type, editor root size, block CSS on demand, cleanup. |
+| `functions.php` | Version constant (read from `style.css`), theme supports, menus, enqueue, block editor for every post type, editor root size, block CSS on demand, cleanup. |
 | `header.php` / `footer.php` | Document shell, skip link, site header/footer, menus. |
 | `index.php` | Fallback template and blog index. |
 | `page.php`, `single.php`, `archive.php`, `search.php`, `404.php` | Standard templates. |
@@ -39,11 +39,11 @@ CSS load order: `variables.css` > `reset.css` > `base.css` (set by enqueue depen
 
 ## Versioning
 - Semantic versioning. Any change that ships in the theme folder (code, CSS, screenshot) is at least a patch bump.
-- The version number lives in exactly two places: `Version` in `style.css` and `DOCK_VERSION` in `functions.php` (it busts the CSS cache). Nothing else carries the number: not the README, not `screenshot.png`, not comments. The README points to `style.css` and `CHANGELOG.md`.
+- The version number lives in exactly one place: `Version` in `style.css`. `DOCK_VERSION` in `functions.php` reads it from there (it busts the CSS cache), so never type a number into `functions.php`. Nothing else carries the number: not the README, not `screenshot.png`, not comments. The README points to `style.css` and `CHANGELOG.md`.
 - One topic per branch and pull request. `main` is always installable: every site updates from it, and a version bump merged to `main` is offered to every Dock site.
 
 ## Release checklist (every version bump, all in the same pull request)
-1. `style.css` `Version` and `functions.php` `DOCK_VERSION` set to the new number.
+1. `style.css` `Version` set to the new number. Nothing else needs it: `DOCK_VERSION` follows automatically.
 2. `CHANGELOG.md`: a new entry at the top with the version, the date and what changed.
 3. `screenshot.png` (1200 × 900) is current and shows no version number.
 4. Version check: `grep -rnE '[0-9]+\.[0-9]+\.[0-9]+' --include='*.php' --include='*.css' --include='*.md' .` shows the old number nowhere except `@since` tags (they record when code was added and never change), older `CHANGELOG.md` entries and "Requires" lines.
