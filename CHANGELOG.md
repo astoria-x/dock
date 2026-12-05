@@ -2,7 +2,7 @@
 
 All notable changes to Dock. Newest first. Versions follow semantic versioning; the current number is `Version` in `style.css`.
 
-## 1.2.7 (2026-12-05)
+## 1.2.8 (2026-12-05)
 - Changed: the version number now lives only in `style.css`. `DOCK_VERSION` reads it from there, so a release can no longer leave the CSS cache-busting number behind. The constant keeps its name for any child theme or plugin that uses it.
 - Changed: CLAUDE.md versioning rule and release checklist name `style.css` as the one place for the number.
 
