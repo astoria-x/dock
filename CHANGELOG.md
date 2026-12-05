@@ -2,6 +2,10 @@
 
 All notable changes to Dock. Newest first. Versions follow semantic versioning; the current number is `Version` in `style.css`.
 
+## 1.2.1 (2026-12-05)
+- Changed: the version number now lives only in `style.css`. `DOCK_VERSION` reads it from there, so a release can no longer leave the CSS cache-busting number behind. The constant keeps its name for any child theme or plugin that uses it.
+- Changed: CLAUDE.md versioning rule and release checklist name `style.css` as the one place for the number.
+
 ## 1.2.0 (2026-11-25)
 - Added: automatic theme updates from GitHub (`inc/updater.php`). WordPress's own update check reads the version on Dock's `main` branch; newer versions show on Dashboard > Updates and Appearance > Themes, and the automatic-updates toggle works. Dock is kept out of WordPress.org's update check so a same-named theme there can never replace it. Source filter: `dock_update_source`. No requests on front-end page views.
 - Added: `Update URI` header in `style.css`.
