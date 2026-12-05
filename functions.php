@@ -106,44 +106,6 @@ function dock_enqueue_assets() {
 }
 add_action( 'wp_enqueue_scripts', 'dock_enqueue_assets' );
 
-if ( ! function_exists( 'dock_child_style_version' ) ) {
-	/**
-	 * Stamp the child theme's stylesheets with the child's style.css Version.
-	 *
-	 * Any stylesheet that loads from the active child theme's folder gets ?ver= set to
-	 * the Version line in that child's style.css, whatever its functions.php passed.
-	 * Client copies that still type a number into a version constant are fixed by this
-	 * Dock update alone, with no edit to the child. Matching is by folder, not by handle
-	 * or constant name, so renamed client copies are covered too.
-	 *
-	 * @since 1.2.1
-	 * @param string $src Stylesheet URL, with its ?ver= already added.
-	 * @return string
-	 */
-	function dock_child_style_version( $src ) {
-		static $child_path = null;
-		static $version    = null;
-
-		if ( ! is_child_theme() || ! is_string( $src ) || '' === $src ) {
-			return $src;
-		}
-
-		if ( null === $child_path ) {
-			$child_path = trailingslashit( (string) wp_parse_url( get_stylesheet_directory_uri(), PHP_URL_PATH ) );
-			$version    = (string) wp_get_theme( get_stylesheet() )->get( 'Version' );
-		}
-
-		$src_path = (string) wp_parse_url( $src, PHP_URL_PATH );
-
-		if ( '' === $version || '/' === $child_path || 0 !== strpos( $src_path, $child_path ) ) {
-			return $src;
-		}
-
-		return add_query_arg( 'ver', rawurlencode( $version ), $src );
-	}
-}
-add_filter( 'style_loader_src', 'dock_child_style_version', 10, 1 );
-
 /**
  * Match the 62.5% root font size inside the iframed block editor.
  *

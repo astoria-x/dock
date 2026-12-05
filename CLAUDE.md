@@ -39,7 +39,7 @@ CSS load order: `variables.css` > `reset.css` > `base.css` (set by enqueue depen
 
 ## Versioning
 - Semantic versioning. Any change that ships in the theme folder (code, CSS, screenshot) is at least a patch bump.
-- The version number lives in exactly one place: `Version` in `style.css`. `DOCK_VERSION` in `functions.php` reads it from there (it busts the CSS cache), so never type a number into `functions.php`. Dock also stamps every stylesheet loaded from the active child theme with that child's `style.css` Version (`dock_child_style_version()`), so a child's own constant cannot drift either. Nothing else carries the number: not the README, not `screenshot.png`, not comments. The README points to `style.css` and `CHANGELOG.md`.
+- The version number lives in exactly one place: `Version` in `style.css`. `DOCK_VERSION` in `functions.php` reads it from there (it busts the CSS cache), so never type a number into `functions.php`. Nothing else carries the number: not the README, not `screenshot.png`, not comments. The README points to `style.css` and `CHANGELOG.md`.
 - One topic per branch and pull request. `main` is always installable: every site updates from it, and a version bump merged to `main` is offered to every Dock site.
 
 ## Release checklist (every version bump, all in the same pull request)

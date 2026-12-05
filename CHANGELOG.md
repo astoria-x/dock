@@ -4,7 +4,6 @@ All notable changes to Dock. Newest first. Versions follow semantic versioning; 
 
 ## 1.2.1 (2026-12-05)
 - Changed: the version number now lives only in `style.css`. `DOCK_VERSION` reads it from there, so a release can no longer leave the CSS cache-busting number behind. The constant keeps its name for any child theme or plugin that uses it.
-- Fixed: child themes' stylesheets now always carry the child's own `style.css` Version, whatever number the child's `functions.php` still types in. Existing client child themes are fixed by this Dock update alone, with no edit to the child. Matching is by the child's folder, so renamed client copies are covered. A child can opt out by replacing `dock_child_style_version()`.
 - Changed: CLAUDE.md versioning rule and release checklist name `style.css` as the one place for the number.
 
 ## 1.2.0 (2026-11-25)
