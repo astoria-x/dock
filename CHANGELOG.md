@@ -2,6 +2,11 @@
 
 All notable changes to Dock. Newest first. Versions follow semantic versioning; the current number is `Version` in `style.css`.
 
+## 1.3.0 (2026-12-07)
+- Added: Appearance > Adobe Fonts (`inc/adobe-fonts.php`). Paste an Adobe Fonts web project ID and Dock loads the project on the front end and in the block editor, with an early connection to Adobe's font server. Admins only, with a nonce. The ID is saved as a theme mod, so reading it adds no database query. A child theme can set it in code with the `dock_adobe_fonts_kit` filter.
+- Font files are uploaded in WordPress's own Appearance > Fonts screen (WordPress 7.0+), which stores them in `uploads/fonts` and loads the active ones. Dock adds no upload screen of its own and no heading or body pickers: CSS decides where every font is used.
+- With the box empty, the front end is exactly the same as before this version.
+
 ## 1.2.8 (2026-12-05)
 - Changed: the version number now lives only in `style.css`. `DOCK_VERSION` reads it from there, so a release can no longer leave the CSS cache-busting number behind. The constant keeps its name for any child theme or plugin that uses it.
 - Changed: CLAUDE.md versioning rule and release checklist name `style.css` as the one place for the number.

@@ -28,6 +28,7 @@ Dock is the Astoria.X parent theme by Big Idea Media. Every Big Idea Media child
 | `assets/css/reset.css` | Andy Bell's modern reset + 62.5% root. |
 | `assets/css/base.css` | Element defaults and reusable classes. |
 | `inc/updater.php` | Theme updates from the public GitHub repo's `main` branch. Runs only in WordPress's update checks. |
+| `inc/adobe-fonts.php` | Appearance > Adobe Fonts: one box for an Adobe Fonts project ID, loaded on the front end and in the editor. Font files are uploaded in WordPress's own Appearance > Fonts. No font pickers: CSS decides where fonts go. |
 | `inc/woocommerce.php` | WooCommerce support, shop layout wrapper, shop-only CSS loading. Loaded only when WooCommerce is active. |
 | `assets/css/woocommerce.css` | WooCommerce colors mapped to role tokens, shop components. Shop pages only. |
 

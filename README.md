@@ -11,6 +11,7 @@ The Astoria.X parent theme by Big Idea Media. Slim, builder-free, classic PHP. G
 - Lean front end: no JavaScript, no emoji scripts, core block CSS only for blocks on the page.
 - Block editor everywhere: products and every custom post type edit in the block editor, never the classic editor.
 - Works with any post type: blog posts and custom post types use the Single and Archive templates.
+- Fonts: upload font files in WordPress's Appearance > Fonts; paste an Adobe Fonts project ID in Appearance > Adobe Fonts. Your CSS decides where each font is used.
 - WooCommerce ready: shop pages use Dock's layout and tokens; shop CSS loads only on shop pages.
 - Theme supports: title tag, featured images, HTML5 markup, primary and footer menus, editor styles, responsive embeds.
 
@@ -37,6 +38,8 @@ Override the tokens in `assets/css/variables.css` from a child theme stylesheet,
 	--font-body: "Inter", system-ui, sans-serif;
 }
 ```
+
+Fonts named in the tokens come from Appearance > Fonts (uploaded files) or Appearance > Adobe Fonts (an Adobe web project). Use the family name exactly as that screen shows it.
 
 ## Contributing
 Read [CLAUDE.md](CLAUDE.md) first. It holds the rules for this repo.
