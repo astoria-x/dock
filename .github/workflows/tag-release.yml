@@ -1,0 +1,51 @@
+# Tags each new version automatically.
+# When a change to style.css reaches main, this reads the Version line.
+# If no tag exists for that number yet, it creates the tag vX.Y.Z and a
+# GitHub release with the matching CHANGELOG.md entry. Nobody has to tag by hand.
+name: Tag release
+
+on:
+  push:
+    branches: [main]
+    paths: [style.css]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Read the version from style.css
+        id: v
+        run: |
+          version=$(grep -m1 -E '^[[:space:]]*Version:' style.css | sed -E 's/.*Version:[[:space:]]*//; s/[[:space:]]*$//')
+          if ! echo "$version" | grep -qE '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "No valid version found in style.css: '$version'" >&2
+            exit 1
+          fi
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Create the tag and release if they don't exist yet
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.v.outputs.tag }}
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          if git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then
+            echo "$TAG already exists. Nothing to do."
+            exit 0
+          fi
+          # Release notes: this version's entry from CHANGELOG.md, if there is one.
+          awk -v v="$VERSION" '
+            /^## / { if (found) exit; if (index($0, v)) { found=1; next } }
+            found { print }
+          ' CHANGELOG.md > notes.md || true
+          [ -s notes.md ] || echo "See CHANGELOG.md." > notes.md
+          gh release create "$TAG" --target "$GITHUB_SHA" --title "$TAG" --notes-file notes.md
