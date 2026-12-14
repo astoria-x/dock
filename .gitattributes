@@ -1,0 +1,3 @@
+# Kept out of the theme zip that sites download and update from.
+.github export-ignore
+.gitattributes export-ignore
