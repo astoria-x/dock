@@ -8,7 +8,7 @@ Dock is the Astoria.X parent theme by Big Idea Media. Every Big Idea Media child
 ## Hard rules
 1. **No page builders, build tools, frameworks, or jQuery.** Plain PHP, plain CSS. Dock ships no JavaScript. Do not dequeue jQuery either; plugins may need it.
 2. **REM only for typography and spacing. No pixels.** `html` is 62.5%, so `1rem = 10px`; body text is `1.6rem`. Line heights are unitless. Media queries in rem use the browser default (16px), not 10px; write `48rem` for 768px.
-3. **Variables first.** Every color, size and space comes from `assets/css/variables.css`. Components use role tokens (`--color-text`, `--color-link`), not palette tokens.
+3. **Variables first.** Every color, size and space comes from `assets/css/variables.css`. Components use role tokens (`--color-text`, `--color-link`), not palette tokens. Dock's own palette is grayscale: color comes from the child theme's brand tokens. Token names never change, because designs and child themes are mapped to them.
 4. **Reusable classes only, never one-off CSS.** If you are about to style a single element, make a class or a token instead. Current utilities: `.container`, `.flow`, `.cluster`, `.screen-reader-text`.
 5. **Accessibility is not optional.** Keep the skip link, `.screen-reader-text`, visible `:focus-visible` styles and the semantic landmarks (`header`, `nav[aria-label]`, `main#content`, `footer`). Text colors must pass WCAG AA.
 6. **Security.** Escape all output late (`esc_html`, `esc_attr`, `esc_url`, `wp_kses_post`). Sanitize all input early. Every form and state-changing request uses a nonce plus a capability check. Follow the WordPress Coding Standards.
@@ -29,6 +29,8 @@ Dock is the Astoria.X parent theme by Big Idea Media. Every Big Idea Media child
 | `assets/css/base.css` | Element defaults and reusable classes. |
 | `inc/updater.php` | Theme updates from the public GitHub repo's `main` branch. Runs only in WordPress's update checks. |
 | `inc/adobe-fonts.php` | Appearance > Adobe Fonts: one box for an Adobe Fonts project ID, loaded on the front end and in the editor. Font files are uploaded in WordPress's own Appearance > Fonts. No font pickers: CSS decides where fonts go. |
+| `inc/editor-tokens.php` | Opt-in (`add_theme_support( 'dock-editor-tokens' )` in the child): the block editor's color and font size pickers offer Dock's role tokens by name; custom colors, sizes and gradients are off. Filters: `dock_editor_color_palette`, `dock_editor_font_sizes`. |
+| `inc/named-styles.php` | Named styles machinery. Dock ships zero styles; a child adds its own with the `dock_named_styles` filter (label, blocks, one CSS file each). Each style's CSS loads only on pages where a block uses it, and in the editor. |
 | `inc/woocommerce.php` | WooCommerce support, shop layout wrapper, shop-only CSS loading. Loaded only when WooCommerce is active. |
 | `assets/css/woocommerce.css` | WooCommerce colors mapped to role tokens, shop components. Shop pages only. |
 
