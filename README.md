@@ -13,6 +13,8 @@ The Astoria.X parent theme by Big Idea Media. Slim, builder-free, classic PHP. G
 - Works with any post type: blog posts and custom post types use the Single and Archive templates.
 - Fonts: upload font files in WordPress's Appearance > Fonts; paste an Adobe Fonts project ID in Appearance > Adobe Fonts. Your CSS decides where each font is used.
 - WooCommerce ready: shop pages use Dock's layout and tokens; shop CSS loads only on shop pages.
+- Grayscale base look: a fresh install reads cleanly in black, white and grays, with readable hover, focus and text highlighting, until a child theme sets the brand colors.
+- Design system in the editor: a child theme can turn Dock's tokens into the block editor's color and size pickers, and add its own named styles (looks chosen from the Styles panel) whose CSS loads only where they are used. Dock ships no named styles of its own.
 - Theme supports: title tag, featured images, HTML5 markup, primary and footer menus, editor styles, responsive embeds.
 
 ## What's not inside (on purpose)

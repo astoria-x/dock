@@ -2,6 +2,12 @@
 
 All notable changes to Dock. Newest first. Versions follow semantic versioning; the current number is `Version` in `style.css`.
 
+## 1.4.0 (2026-12-21)
+- Changed: grayscale base look. Dock's own palette is now black, white and grays, so a fresh install reads cleanly with no brand color until a child theme sets one. Links are dark gray and underlined, hover is near-black, focus rings are dark gray, and highlighted text uses a light gray background (`--color-selection-bg`, `--color-selection-text`, new). Every text color passes WCAG AA. Token names are unchanged. A site whose child theme does not set its own brand colors will show the gray look after updating.
+- Added: brand tokens as block editor pickers (`inc/editor-tokens.php`). Opt-in: a child theme adds `add_theme_support( 'dock-editor-tokens' )`. The color picker then offers Dock's role tokens (Text, Muted text, Background, Surface, Border, Link, Link hover, Accent) and the size picker the type scale, each pointing at its token, and the custom color, custom size and gradient boxes are switched off. Filters: `dock_editor_color_palette`, `dock_editor_font_sizes`. Sites without the support keep WordPress's default pickers.
+- Added: named styles machinery (`inc/named-styles.php`). Dock ships no named styles. A child theme adds its own with the `dock_named_styles` filter: a label, the blocks it applies to and one CSS file. The style shows in Gutenberg's Styles panel; on the front end its CSS loads only on pages where a block uses it, and small files are printed inline. With no styles added, nothing changes.
+- No JavaScript added.
+
 ## 1.3.0 (2026-12-07)
 - Added: Appearance > Adobe Fonts (`inc/adobe-fonts.php`). Paste an Adobe Fonts web project ID and Dock loads the project on the front end and in the block editor, with an early connection to Adobe's font server. Admins only, with a nonce. The ID is saved as a theme mod, so reading it adds no database query. A child theme can set it in code with the `dock_adobe_fonts_kit` filter.
 - Font files are uploaded in WordPress's own Appearance > Fonts screen (WordPress 7.0+), which stores them in `uploads/fonts` and loads the active ones. Dock adds no upload screen of its own and no heading or body pickers: CSS decides where every font is used.

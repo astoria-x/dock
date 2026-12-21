@@ -59,6 +59,11 @@ pre {
 	margin-block-start: 0;
 }
 
+::selection {
+	background-color: var(--color-selection-bg);
+	color: var(--color-selection-text);
+}
+
 a {
 	color: var(--color-link);
 	text-underline-offset: var(--underline-offset);

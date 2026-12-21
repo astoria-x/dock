@@ -316,6 +316,18 @@ if ( ! function_exists( 'dock_posted_on' ) ) {
 
 /*
  * -----------------------------------------------------------------------------
+ * Design system in the editor
+ * -----------------------------------------------------------------------------
+ */
+
+// Brand tokens as the editor's color and size pickers. Opt-in: add_theme_support( 'dock-editor-tokens' ).
+require get_template_directory() . '/inc/editor-tokens.php';
+
+// Named styles: the machinery only. Each child theme adds its own with the dock_named_styles filter.
+require get_template_directory() . '/inc/named-styles.php';
+
+/*
+ * -----------------------------------------------------------------------------
  * Fonts
  * -----------------------------------------------------------------------------
  */
